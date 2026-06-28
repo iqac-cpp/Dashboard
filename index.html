@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>IQAC Dashboard</title>
+  <title>GDC Cheepurupalli IQAC Dashboard</title>
   <style>
     :root {
       --bg: #eef3ff;
@@ -117,10 +117,42 @@
       box-shadow: 0 16px 35px rgba(37, 99, 235, 0.28);
     }
 
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .brand h1 {
       font-size: clamp(1.3rem, 2vw, 1.9rem);
       line-height: 1.1;
       letter-spacing: -0.04em;
+    }
+
+    .college-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 30px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 850;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .college-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-2), var(--accent));
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
     }
 
     .brand p {
@@ -176,7 +208,7 @@
     }
 
     .hero {
-      margin: 18px 0 16px;
+      margin: 18px 0 26px;
     }
 
     .hero-inner {
@@ -589,7 +621,10 @@
       <div class="brand" aria-label="IQAC Dashboard">
         <div class="brand-mark">IQAC</div>
         <div>
-          <h1>IQAC Dashboard</h1>
+          <div class="brand-title-row">
+            <h1>IQAC Dashboard</h1>
+            <span class="college-badge">GDC Cheepurupalli</span>
+          </div>
           <p>Academic quality, records, timetable and community work in one place</p>
         </div>
       </div>
@@ -602,7 +637,6 @@
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
           </svg>
         </button>
-        <button class="primary-btn" id="openAllBtn" type="button">Open all modules</button>
       </div>
     </header>
 
@@ -612,21 +646,6 @@
       </div>
     </section>
 
-    <section class="toolbar" aria-label="Dashboard controls">
-      <div class="search-box">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M21 21l-4.35-4.35M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <input id="searchInput" type="search" placeholder="Search modules, marks, timetable, activity..." autocomplete="off" />
-      </div>
-
-      <div class="filter-tabs" role="tablist" aria-label="Module filters">
-        <button class="tab active" type="button" data-filter="all">All</button>
-        <button class="tab" type="button" data-filter="academic">Academic</button>
-        <button class="tab" type="button" data-filter="assessment">Assessment</button>
-        <button class="tab" type="button" data-filter="extension">Extension</button>
-      </div>
-    </section>
 
     <section class="cards" id="moduleGrid" aria-label="IQAC modules">
       <article class="card" data-category="academic" data-title="departmental activity reports events documentation activities" style="--card-color:#2563eb">
@@ -743,10 +762,6 @@
       </article>
     </section>
 
-    <div class="empty-state" id="emptyState">
-      No matching module found. Try searching for marks, timetable, activity, or project.
-    </div>
-
     <section class="insights" aria-label="Dashboard utilities">
       <div class="panel">
         <h3>Recent access guide</h3>
@@ -754,8 +769,8 @@
           <div class="activity-item">
             <div class="activity-icon">1</div>
             <div>
-              <strong>Use search for faster navigation</strong>
-              <span>Type marks, timetable, activity, or project to filter cards instantly.</span>
+              <strong>Open modules directly from cards</strong>
+              <span>Select the required module card to access the live GitHub Pages tool.</span>
             </div>
           </div>
           <div class="activity-item">
@@ -806,12 +821,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
 
   <script>
-    const modules = [
-      "https://iqac-cpp.github.io/Depatmental-Activity/",
-      "https://iqac-cpp.github.io/cie-marks-entry/",
-      "https://iqac-cpp.github.io/Time-Table-/",
-      "https://iqac-cpp.github.io/Community-Service-Project---2026/"
-    ];
 
     const root = document.documentElement;
     const savedTheme = localStorage.getItem("iqac-theme");
@@ -844,49 +853,6 @@
       showToast(nextTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
     });
 
-    document.getElementById("openAllBtn").addEventListener("click", () => {
-      modules.forEach((url, index) => {
-        setTimeout(() => window.open(url, "_blank", "noopener,noreferrer"), index * 180);
-      });
-      showToast("Opening all modules");
-    });
-
-    const searchInput = document.getElementById("searchInput");
-    const tabs = Array.from(document.querySelectorAll(".tab"));
-    const cards = Array.from(document.querySelectorAll(".card"));
-    const emptyState = document.getElementById("emptyState");
-    let activeFilter = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const category = card.dataset.category;
-        const title = card.dataset.title;
-        const text = card.textContent.toLowerCase();
-        const categoryMatch = activeFilter === "all" || category === activeFilter;
-        const searchMatch = !query || title.includes(query) || text.includes(query);
-        const shouldShow = categoryMatch && searchMatch;
-
-        card.style.display = shouldShow ? "block" : "none";
-        if (shouldShow) visibleCount += 1;
-      });
-
-      emptyState.style.display = visibleCount ? "none" : "block";
-    }
-
-    searchInput.addEventListener("input", applyFilters);
-
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        tabs.forEach(item => item.classList.remove("active"));
-        tab.classList.add("active");
-        activeFilter = tab.dataset.filter;
-        applyFilters();
-      });
-    });
-
     document.querySelectorAll(".copy-btn").forEach(button => {
       button.addEventListener("click", async event => {
         event.preventDefault();
@@ -912,18 +878,6 @@
       button.addEventListener("click", () => {
         window.open(button.dataset.quick, "_blank", "noopener,noreferrer");
       });
-    });
-
-    document.addEventListener("keydown", event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        searchInput.focus();
-      }
-      if (event.key === "Escape") {
-        searchInput.value = "";
-        applyFilters();
-        searchInput.blur();
-      }
     });
   </script>
 </body>
