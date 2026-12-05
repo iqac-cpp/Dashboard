@@ -613,6 +613,93 @@
         transition: none !important;
       }
     }
+
+    .id-card-trigger {
+      width: 100%; border: 0; background: transparent; color: inherit;
+      text-align: left; cursor: pointer; font: inherit;
+    }
+    .id-card-trigger:focus-visible, .id-choice a:focus-visible,
+    .id-dialog button:focus-visible {
+      outline: 3px solid var(--primary); outline-offset: -3px;
+    }
+    .id-dialog {
+      position: fixed; inset: 0; margin: auto;
+      width: min(720px, calc(100% - 32px)); max-height: calc(100% - 32px);
+      overflow: auto; padding: 26px; border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--panel-solid);
+      color: var(--text); box-shadow: var(--shadow);
+    }
+    .id-dialog::backdrop { background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(5px); }
+    .id-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .id-dialog-header h2 { font-size: 1.55rem; letter-spacing: -0.04em; margin-bottom: 6px; }
+    .id-dialog-header p { color: var(--muted); line-height: 1.5; }
+    .id-dialog-header .icon-btn { flex-shrink: 0; }
+    .id-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .id-choice { display: flex; flex-direction: column; min-height: 235px; padding: 20px; }
+    .id-choice .icon-wrap { margin-bottom: 20px; }
+    .id-choice .card-bottom { padding-top: 18px; }
+    .id-choice a.open-text { font-size: .95rem; }
+    .id-dialog-footer { margin-top: 20px; display: flex; justify-content: flex-end; }
+    @media (max-width: 560px) {
+      .id-dialog { padding: 18px; }
+      .id-choices { grid-template-columns: 1fr; }
+      .id-choice { min-height: 190px; }
+    }
+
+    /* Share controls remain separate from the launch targets. */
+    .copy-btn { width: auto; min-width: 0; padding: 0 8px; display: inline-flex;
+      align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+      font-size: .75rem; font-weight: 750; flex-shrink: 0; }
+    .copy-btn svg { flex-shrink: 0; }
+    .card-copy-tools { position: absolute; right: 22px; bottom: 22px; z-index: 2; }
+    #moduleGrid .card-bottom { padding-right: 91px; min-height: 58px; }
+    #moduleGrid .open-text { font-size: .86rem; gap: 4px; }
+    #moduleGrid .open-text svg { flex-shrink: 0; }
+    .copy-btn:focus-visible, .quick-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Compact desktop: all twelve modules visible in a four-by-three grid. */
+    @media (min-width: 1061px) {
+      .shell { width: min(1500px, calc(100% - 40px)); padding: 16px 0 26px; }
+      .topbar { margin-bottom: 12px; }
+      .brand-mark { width: 48px; height: 48px; border-radius: 15px; }
+      .brand h1 { font-size: 1.55rem; }
+      .brand p { font-size: .84rem; }
+      .hero { margin: 8px 0 14px; }
+      .hero h2 { font-size: 1.25rem; }
+      #moduleGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      #moduleGrid .card { min-height: 166px; border-radius: 18px; }
+      #moduleGrid .card-link { padding: 12px 14px; }
+      #moduleGrid .card-top { margin-bottom: 8px; align-items: center; }
+      #moduleGrid .icon-wrap { width: 36px; height: 36px; border-radius: 12px; }
+      #moduleGrid .icon-wrap svg { width: 21px; height: 21px; }
+      #moduleGrid .status { font-size: .68rem; padding: 4px 8px; gap: 5px; }
+      #moduleGrid .dot { width: 6px; height: 6px; }
+      #moduleGrid .card h3 { font-size: 1rem; line-height: 1.2; margin-bottom: 5px; }
+      #moduleGrid .card p { font-size: .82rem; line-height: 1.4; }
+      #moduleGrid .card-bottom { padding-top: 8px; padding-right: 90px; min-height: 37px; }
+      #moduleGrid .open-text { font-size: .77rem; }
+      #moduleGrid .open-text svg { width: 14px; height: 14px; }
+      #moduleGrid .card-copy-tools { right: 14px; bottom: 12px; }
+      #moduleGrid .copy-btn { height: 29px; padding: 0 7px; border-radius: 10px; font-size: .7rem; }
+      #moduleGrid .copy-btn svg { width: 14px; height: 14px; }
+      #moduleGrid .card:hover { transform: translateY(-3px); }
+      .insights { margin-top: 14px; }
+    }
+    @media (min-width: 1061px) and (max-height: 700px) {
+      .shell { padding-top: 10px; }
+      .topbar { margin-bottom: 8px; }
+      .hero { margin: 6px 0 10px; }
+      #moduleGrid { gap: 10px; }
+      #moduleGrid .card { min-height: 150px; }
+      #moduleGrid .card-link { padding: 10px 12px; }
+      #moduleGrid .card-top { margin-bottom: 6px; }
+      #moduleGrid .icon-wrap { width: 32px; height: 32px; }
+      #moduleGrid .card-copy-tools { right: 12px; bottom: 10px; }
+    }
+    @media (max-width: 360px) {
+      #moduleGrid .card-link { padding: 16px; }
+      #moduleGrid .card-copy-tools { right: 16px; bottom: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -660,20 +747,20 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>Departmental Activity</h3>
-          <p>Open the activity entry and documentation module for department events, reports, academic records and IQAC evidence tracking.</p>
+          <p>Record departmental events, reports and IQAC evidence.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Depatmental-Activity/" title="Copy link" aria-label="Copy Departmental Activity link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Depatmental-Activity/" title="Copy link" aria-label="Copy Departmental Activity link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
       <article class="card" data-category="assessment" data-title="cie marks internal assessment entry marks" style="--card-color:#16a34a">
@@ -689,20 +776,20 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>CIE Marks</h3>
-          <p>Access the continuous internal evaluation marks entry system for faculty use and academic assessment record maintenance.</p>
+          <p>Enter and maintain continuous internal evaluation marks.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/cie-marks-entry/" title="Copy link" aria-label="Copy CIE Marks link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/cie-marks-entry/" title="Copy link" aria-label="Copy CIE Marks link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
       <article class="card" data-category="academic" data-title="time table schedule classes timetable periods" style="--card-color:#ea580c">
@@ -717,20 +804,49 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>Time Table</h3>
-          <p>Open the class time table dashboard for quick schedule viewing, period planning and daily academic coordination.</p>
+          <p>View class schedules, periods and daily timetables.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Time-Table-/" title="Copy link" aria-label="Copy Time Table link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Time-Table-/" title="Copy link" aria-label="Copy Time Table link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
+      </article>
+
+      <article class="card" data-category="academic" data-title="student attendance 2026-27 semester i attendance records" style="--card-color:#0f766e">
+        <a class="card-link" href="https://attendancegdccpp.github.io/Attendance-Sem-I/" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="9" y="2.5" width="6" height="4" rx="1" fill="currentColor"/>
+                <path d="m8 11 1.4 1.4L12 9.8M14 11h2M8 16l1.4 1.4L12 14.8M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="status"><span class="dot"></span> Ready</span>
+          </div>
+          <h3>Student Attendance 2026-27</h3>
+          <p>Access Semester I attendance for the academic year 2026-27.</p>
+          <div class="card-bottom">
+            <span class="open-text">Launch module
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://attendancegdccpp.github.io/Attendance-Sem-I/" title="Copy link" aria-label="Copy Student Attendance 2026-27 link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
       <article class="card" data-category="extension" data-title="community service project 2026 csp extension outreach" style="--card-color:#0891b2">
@@ -745,20 +861,20 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>Community Service Project 2026</h3>
-          <p>Access the CSP 2026 module for student community engagement, field activity tracking and project documentation.</p>
+          <p>Manage community engagement and project documentation.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Community-Service-Project---2026/" title="Copy link" aria-label="Copy Community Service Project link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Community-Service-Project---2026/" title="Copy link" aria-label="Copy Community Service Project link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
 
@@ -774,20 +890,20 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>Student Feedback on Curriculum</h3>
-          <p>Open the curriculum feedback module for collecting student responses on syllabus relevance, course structure and learning experience.</p>
+          <p>Collect feedback on syllabus, course structure and learning.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/GDCCPP-Student-Feedback-on-Curriculum/" title="Copy link" aria-label="Copy Student Feedback on Curriculum link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/GDCCPP-Student-Feedback-on-Curriculum/" title="Copy link" aria-label="Copy Student Feedback on Curriculum link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
       <article class="card" data-category="feedback" data-title="student feedback lecturer teacher faculty feedback" style="--card-color:#db2777">
@@ -803,24 +919,24 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>Student Feedback on Lecturer</h3>
-          <p>Access the lecturer feedback form for structured student inputs on teaching quality, classroom delivery and academic support.</p>
+          <p>Collect feedback on teaching quality and academic support.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Student-Feedback-on-Lecturer/" title="Copy link" aria-label="Copy Student Feedback on Lecturer link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Student-Feedback-on-Lecturer/" title="Copy link" aria-label="Copy Student Feedback on Lecturer link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
 
-      <article class="card" data-category="administration" data-title="id cards identity cards students staff 2026" style="--card-color:#0d9488">
-        <a class="card-link" href="https://iqac-cpp.github.io/ID-Cards-2026/" target="_blank" rel="noopener noreferrer">
+      <article class="card" data-category="administration" data-title="id cards identity cards students staff 2026-27" style="--card-color:#0d9488">
+        <button class="card-link id-card-trigger" id="idCardsTrigger" type="button" aria-haspopup="dialog" aria-controls="idCardsDialog">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true">
               <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
@@ -831,21 +947,17 @@
             </div>
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
-          <h3>ID Cards 2026</h3>
-          <p>Open the ID cards module for preparing, viewing and managing student or staff identity card details for the academic year.</p>
+          <h3>ID Cards 2026-27</h3>
+          <p>Choose the Student or Staff ID Cards module for 2026-27.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/ID-Cards-2026/" title="Copy link" aria-label="Copy ID Cards link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
-        </a>
+        </button>
+        <div class="card-tools card-copy-tools"><button class="tool-btn copy-btn" type="button" data-url="#id-cards" title="Copy link" aria-label="Copy ID Cards menu link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button></div>
       </article>
 
       <article class="card" data-category="support" data-title="cce chatbot apcce help support education chatbot" style="--card-color:#4f46e5">
@@ -860,20 +972,101 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>CCE Chatbot</h3>
-          <p>Open the official CCE chatbot support page for quick guidance, information access and education department related assistance.</p>
+          <p>Access CCE guidance and education department assistance.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <div class="card-tools">
-              <button class="tool-btn copy-btn" type="button" data-url="http://apcceedu.ap.gov.in/apcce/views/chatbot.aspx" title="Copy link" aria-label="Copy CCE Chatbot link">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </button>
-            </div>
           </div>
         </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="http://apcceedu.ap.gov.in/apcce/views/chatbot.aspx" title="Copy link" aria-label="Copy CCE Chatbot link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
+      </article>
+
+      <article class="card" data-category="institution" data-title="gdc cheepurupalli college website" style="--card-color:#0369a1">
+        <a class="card-link" href="https://gdccheepurupalli.ac.in/" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="status"><span class="dot"></span> Ready</span>
+          </div>
+          <h3>GDC Cheepurupalli Website</h3>
+          <p>View college information, academic updates and resources.</p>
+          <div class="card-bottom">
+            <span class="open-text">Launch module
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://gdccheepurupalli.ac.in/" title="Copy link" aria-label="Copy GDC Cheepurupalli Website link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
+      </article>
+
+      <article class="card" data-category="institution" data-title="ap che higher education website apcce" style="--card-color:#9333ea">
+        <a class="card-link" href="https://apcce.gov.in/Home#gsc.tab=0" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+                <path d="m3 9 9-5 9 5-9 5-9-5ZM5 13v5m5-2v2m4-2v2m5-5v5M3 20h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="status"><span class="dot"></span> Ready</span>
+          </div>
+          <h3>AP CHE Website</h3>
+          <p>Access higher education information, updates and resources.</p>
+          <div class="card-bottom">
+            <span class="open-text">Launch module
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://apcce.gov.in/Home#gsc.tab=0" title="Copy link" aria-label="Copy AP CHE Website link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
+      </article>
+
+      <article class="card" data-category="academic" data-title="leap higher aphep portal login" style="--card-color:#b45309">
+        <a class="card-link" href="https://aphep.rnits.technology/login" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19V5h16v14H4ZM8 15l4-4 3 2 3-5M14 8h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="status"><span class="dot"></span> Ready</span>
+          </div>
+          <h3>LEAP Higher</h3>
+          <p>Sign in to the LEAP Higher portal and digital services.</p>
+          <div class="card-bottom">
+            <span class="open-text">Launch module
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+            <div class="card-tools card-copy-tools">
+              <button class="tool-btn copy-btn" type="button" data-url="https://aphep.rnits.technology/login" title="Copy link" aria-label="Copy LEAP Higher link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
+              </button>
+            </div>
       </article>
     </section>
 
@@ -885,14 +1078,14 @@
             <div class="activity-icon">1</div>
             <div>
               <strong>Open modules directly from cards</strong>
-              <span>Select the required module card to access the live GitHub Pages tool.</span>
+              <span>Select the required module card to open its tool or website.</span>
             </div>
           </div>
           <div class="activity-item">
             <div class="activity-icon">2</div>
             <div>
               <strong>Copy module links when sharing</strong>
-              <span>Use the copy icon on each card to share the exact GitHub Pages link.</span>
+              <span>Use Copy link on a module card to share its address.</span>
             </div>
           </div>
           <div class="activity-item">
@@ -920,6 +1113,10 @@
             <strong>View timetable</strong>
             <span>Open schedule page</span>
           </button>
+          <button class="quick-btn" type="button" data-quick="https://attendancegdccpp.github.io/Attendance-Sem-I/">
+            <strong>Student attendance</strong>
+            <span>Open Semester I attendance</span>
+          </button>
           <button class="quick-btn" type="button" data-quick="https://iqac-cpp.github.io/Community-Service-Project---2026/">
             <strong>CSP 2026</strong>
             <span>Open project module</span>
@@ -932,6 +1129,38 @@
       <p>Designed for IQAC academic operations. Last refreshed: <span id="refreshDate"></span></p>
     </footer>
   </main>
+
+  <dialog class="id-dialog" id="idCardsDialog" aria-labelledby="idCardsTitle" aria-describedby="idCardsDescription">
+    <div class="id-dialog-header">
+      <div>
+        <h2 id="idCardsTitle">ID Cards 2026-27</h2>
+        <p id="idCardsDescription">Select the required ID card module.</p>
+      </div>
+      <button class="icon-btn" id="closeIdCards" type="button" aria-label="Close ID Cards" title="Close" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="id-choices">
+      <article class="card id-choice" style="--card-color:#0d9488">
+        <div class="icon-wrap" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="m3 9 9-5 9 5-9 5-9-5Z M6 11v5c3 3 9 3 12 0v-5 M21 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Student ID Cards 2026-27</h3>
+        <p>Access the student identity card form for the academic year 2026-27.</p>
+        <div class="card-bottom">
+          <a class="open-text" href="https://iqac-cpp.github.io/ID-Cards-2026//" target="_blank" rel="noopener noreferrer">Launch module <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/ID-Cards-2026//" title="Copy link" aria-label="Copy Student ID Cards 2026-27 link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button>
+        </div>
+      </article>
+      <article class="card id-choice" style="--card-color:#4f46e5">
+        <div class="icon-wrap" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Staff ID Cards 2026-27</h3>
+        <p>Access the staff identity card form for the academic year 2026-27.</p>
+        <div class="card-bottom">
+          <a class="open-text" href="https://iqac-cpp.github.io/Staff-ID-Cards-2026/" target="_blank" rel="noopener noreferrer">Launch module <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Staff-ID-Cards-2026/" title="Copy link" aria-label="Copy Staff ID Cards 2026-27 link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button>
+        </div>
+      </article>
+    </div>
+    <div class="id-dialog-footer"><button class="chip" id="backToDashboard" type="button" style="cursor:pointer">Back to Dashboard</button></div>
+    <div id="idCardsNotice" role="status" aria-live="polite" style="color:var(--muted);font-size:.85rem;text-align:right"></div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
 
@@ -968,23 +1197,54 @@
       showToast(nextTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
     });
 
+
+    const idCardsDialog = document.getElementById("idCardsDialog");
+    const idCardsTrigger = document.getElementById("idCardsTrigger");
+    idCardsTrigger.addEventListener("click", () => {
+      document.getElementById("idCardsNotice").textContent = "";
+      idCardsDialog.showModal();
+    });
+    document.getElementById("closeIdCards").addEventListener("click", () => idCardsDialog.close());
+    document.getElementById("backToDashboard").addEventListener("click", () => idCardsDialog.close());
+    idCardsDialog.addEventListener("click", event => {
+      if (event.target !== idCardsDialog) return;
+      const rect = idCardsDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) idCardsDialog.close();
+    });
+    idCardsDialog.addEventListener("close", () => idCardsTrigger.focus());
+
+    function openSharedIdMenu() {
+      if (window.location.hash === "#id-cards" && !idCardsDialog.open) idCardsTrigger.click();
+    }
+    window.addEventListener("hashchange", openSharedIdMenu);
+    openSharedIdMenu();
+
     document.querySelectorAll(".copy-btn").forEach(button => {
       button.addEventListener("click", async event => {
         event.preventDefault();
         event.stopPropagation();
-        const url = button.dataset.url;
+        const url = button.dataset.url.startsWith("#")
+          ? new URL(button.dataset.url, window.location.href).href
+          : button.dataset.url;
+        const parentDialog = button.closest("dialog");
+        const notify = message => {
+          if (parentDialog) document.getElementById("idCardsNotice").textContent = message;
+          else showToast(message);
+        };
 
         try {
           await navigator.clipboard.writeText(url);
-          showToast("Link copied");
+          notify("Link copied");
         } catch (error) {
           const temp = document.createElement("textarea");
           temp.value = url;
-          document.body.appendChild(temp);
+          (parentDialog || document.body).appendChild(temp);
           temp.select();
-          document.execCommand("copy");
+          let copied = false;
+          try { copied = document.execCommand("copy"); } catch (error) { /* report failure */ }
           temp.remove();
-          showToast("Link copied");
+          button.focus();
+          notify(copied ? "Link copied" : "Unable to copy link. Please open the module and copy its address.");
         }
       });
     });
