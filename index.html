@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>IQAC Dashboard</title>
+  <title>GDC Cheepurupalli IQAC Dashboard</title>
   <style>
     :root {
       --bg: #eef3ff;
@@ -614,37 +614,7 @@
       }
     }
 
-    .id-card-trigger {
-      width: 100%; border: 0; background: transparent; color: inherit;
-      text-align: left; cursor: pointer; font: inherit;
-    }
-    .id-card-trigger:focus-visible, .id-choice a:focus-visible,
-    .id-dialog button:focus-visible {
-      outline: 3px solid var(--primary); outline-offset: -3px;
-    }
-    .id-dialog {
-      position: fixed; inset: 0; margin: auto;
-      width: min(720px, calc(100% - 32px)); max-height: calc(100% - 32px);
-      overflow: auto; padding: 26px; border: 1px solid var(--line);
-      border-radius: var(--radius); background: var(--panel-solid);
-      color: var(--text); box-shadow: var(--shadow);
-    }
-    .id-dialog::backdrop { background: rgba(2, 6, 23, 0.65); backdrop-filter: blur(5px); }
-    .id-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-    .id-dialog-header h2 { font-size: 1.55rem; letter-spacing: -0.04em; margin-bottom: 6px; }
-    .id-dialog-header p { color: var(--muted); line-height: 1.5; }
-    .id-dialog-header .icon-btn { flex-shrink: 0; }
-    .id-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .id-choice { display: flex; flex-direction: column; min-height: 235px; padding: 20px; }
-    .id-choice .icon-wrap { margin-bottom: 20px; }
-    .id-choice .card-bottom { padding-top: 18px; }
-    .id-choice a.open-text { font-size: .95rem; }
-    .id-dialog-footer { margin-top: 20px; display: flex; justify-content: flex-end; }
-    @media (max-width: 560px) {
-      .id-dialog { padding: 18px; }
-      .id-choices { grid-template-columns: 1fr; }
-      .id-choice { min-height: 190px; }
-    }
+    .card-link:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
 
     /* Share controls remain separate from the launch targets. */
     .copy-btn { width: auto; min-width: 0; padding: 0 8px; display: inline-flex;
@@ -803,7 +773,7 @@
             </div>
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
-          <h3>Time Table 2026-27</h3>
+          <h3>Time Table</h3>
           <p>View class schedules, periods and daily timetables.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
@@ -936,7 +906,7 @@
       </article>
 
       <article class="card" data-category="administration" data-title="id cards identity cards students staff 2026-27" style="--card-color:#0d9488">
-        <button class="card-link id-card-trigger" id="idCardsTrigger" type="button" aria-haspopup="dialog" aria-controls="idCardsDialog">
+        <a class="card-link" href="https://iqac-cpp.github.io/ID-Cards-2026//" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true">
               <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
@@ -948,7 +918,7 @@
             <span class="status"><span class="dot"></span> Ready</span>
           </div>
           <h3>ID Cards 2026-27</h3>
-          <p>Choose the Student or Staff ID Cards module for 2026-27.</p>
+          <p>Access the combined Student, Staff and Administration ID Card Portal.</p>
           <div class="card-bottom">
             <span class="open-text">Launch module
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -956,8 +926,8 @@
               </svg>
             </span>
           </div>
-        </button>
-        <div class="card-tools card-copy-tools"><button class="tool-btn copy-btn" type="button" data-url="#id-cards" title="Copy link" aria-label="Copy ID Cards menu link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button></div>
+        </a>
+        <div class="card-tools card-copy-tools"><button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/ID-Cards-2026//" title="Copy link" aria-label="Copy ID Cards portal link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button></div>
       </article>
 
       <article class="card" data-category="support" data-title="cce chatbot apcce help support education chatbot" style="--card-color:#4f46e5">
@@ -1068,115 +1038,6 @@
               </button>
             </div>
       </article>
-
-      <!-- Additional Government / Accreditation Portals -->
-      <article class="card" data-category="accreditation" data-title="aishe all india survey higher education institutional data" style="--card-color:#2563eb">
-        <a class="card-link" href="https://aishe.gov.in/" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
-                <path d="M3 21h18M5 18V9l7-5 7 5v9M9 18v-5h6v5M3 9h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="status"><span class="dot"></span> Ready</span>
-          </div>
-          <h3>AISHE Portal</h3>
-          <p>Access the All India Survey on Higher Education portal for institutional data submission.</p>
-          <div class="card-bottom">
-            <span class="open-text">Open AISHE Portal
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
-        <div class="card-tools card-copy-tools">
-          <button class="tool-btn copy-btn" type="button" data-url="https://aishe.gov.in/" title="Copy link" aria-label="Copy AISHE Portal link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-category="accreditation" data-title="nirf national institutional ranking framework ranking submission" style="--card-color:#7c3aed">
-        <a class="card-link" href="https://www.nirfindia.org/Home/Index" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
-                <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="status"><span class="dot"></span> Ready</span>
-          </div>
-          <h3>NIRF Portal</h3>
-          <p>Access the National Institutional Ranking Framework portal and ranking information.</p>
-          <div class="card-bottom">
-            <span class="open-text">Open NIRF Portal
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
-        <div class="card-tools card-copy-tools">
-          <button class="tool-btn copy-btn" type="button" data-url="https://www.nirfindia.org/Home/Index" title="Copy link" aria-label="Copy NIRF Portal link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-category="administration" data-title="apcce tlp login teacher lecturer portal andhra pradesh collegiate education" style="--card-color:#0891b2">
-        <a class="card-link" href="https://apcceedu.ap.gov.in/apcce/views/userlogin.aspx" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
-                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0M16 11l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="status"><span class="dot"></span> Ready</span>
-          </div>
-          <h3>APCHE TLP Login</h3>
-          <p>Sign in to the Andhra Pradesh Collegiate Education TLP portal.</p>
-          <div class="card-bottom">
-            <span class="open-text">Open TLP Login
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
-        <div class="card-tools card-copy-tools">
-          <button class="tool-btn copy-btn" type="button" data-url="https://apcceedu.ap.gov.in/apcce/views/userlogin.aspx" title="Copy link" aria-label="Copy APCHE TLP Login link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-category="academic" data-title="andhra university faculty login examination online faculty" style="--card-color:#ea580c">
-        <a class="card-link" href="https://aucoeonline.com/Faculty_Login.aspx" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
-                <path d="M4 20V5h16v15M8 9h8M8 13h8M8 17h4M2 20h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="status"><span class="dot"></span> Ready</span>
-          </div>
-          <h3>Andhra University Faculty Login</h3>
-          <p>Access the Andhra University online faculty login portal.</p>
-          <div class="card-bottom">
-            <span class="open-text">Open Faculty Login
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </a>
-        <div class="card-tools card-copy-tools">
-          <button class="tool-btn copy-btn" type="button" data-url="https://aucoeonline.com/Faculty_Login.aspx" title="Copy link" aria-label="Copy Andhra University Faculty Login link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span>
-          </button>
-        </div>
-      </article>
     </section>
 
     <section class="insights" aria-label="Dashboard utilities">
@@ -1239,38 +1100,6 @@
     </footer>
   </main>
 
-  <dialog class="id-dialog" id="idCardsDialog" aria-labelledby="idCardsTitle" aria-describedby="idCardsDescription">
-    <div class="id-dialog-header">
-      <div>
-        <h2 id="idCardsTitle">ID Cards 2026-27</h2>
-        <p id="idCardsDescription">Select the required ID card module.</p>
-      </div>
-      <button class="icon-btn" id="closeIdCards" type="button" aria-label="Close ID Cards" title="Close" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="id-choices">
-      <article class="card id-choice" style="--card-color:#0d9488">
-        <div class="icon-wrap" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="m3 9 9-5 9 5-9 5-9-5Z M6 11v5c3 3 9 3 12 0v-5 M21 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Student ID Cards 2026-27</h3>
-        <p>Access the student identity card form for the academic year 2026-27.</p>
-        <div class="card-bottom">
-          <a class="open-text" href="https://iqac-cpp.github.io/ID-Cards-2026//" target="_blank" rel="noopener noreferrer">Launch module <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/ID-Cards-2026//" title="Copy link" aria-label="Copy Student ID Cards 2026-27 link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button>
-        </div>
-      </article>
-      <article class="card id-choice" style="--card-color:#4f46e5">
-        <div class="icon-wrap" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Staff ID Cards 2026-27</h3>
-        <p>Access the staff identity card form for the academic year 2026-27.</p>
-        <div class="card-bottom">
-          <a class="open-text" href="https://iqac-cpp.github.io/Staff-ID-Cards-2026/" target="_blank" rel="noopener noreferrer">Launch module <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <button class="tool-btn copy-btn" type="button" data-url="https://iqac-cpp.github.io/Staff-ID-Cards-2026/" title="Copy link" aria-label="Copy Staff ID Cards 2026-27 link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h9v11H9V9Z" stroke="currentColor" stroke-width="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Copy link</span></button>
-        </div>
-      </article>
-    </div>
-    <div class="id-dialog-footer"><button class="chip" id="backToDashboard" type="button" style="cursor:pointer">Back to Dashboard</button></div>
-    <div id="idCardsNotice" role="status" aria-live="polite" style="color:var(--muted);font-size:.85rem;text-align:right"></div>
-  </dialog>
-
   <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
 
   <script>
@@ -1307,39 +1136,12 @@
     });
 
 
-    const idCardsDialog = document.getElementById("idCardsDialog");
-    const idCardsTrigger = document.getElementById("idCardsTrigger");
-    idCardsTrigger.addEventListener("click", () => {
-      document.getElementById("idCardsNotice").textContent = "";
-      idCardsDialog.showModal();
-    });
-    document.getElementById("closeIdCards").addEventListener("click", () => idCardsDialog.close());
-    document.getElementById("backToDashboard").addEventListener("click", () => idCardsDialog.close());
-    idCardsDialog.addEventListener("click", event => {
-      if (event.target !== idCardsDialog) return;
-      const rect = idCardsDialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) idCardsDialog.close();
-    });
-    idCardsDialog.addEventListener("close", () => idCardsTrigger.focus());
-
-    function openSharedIdMenu() {
-      if (window.location.hash === "#id-cards" && !idCardsDialog.open) idCardsTrigger.click();
-    }
-    window.addEventListener("hashchange", openSharedIdMenu);
-    openSharedIdMenu();
-
     document.querySelectorAll(".copy-btn").forEach(button => {
       button.addEventListener("click", async event => {
         event.preventDefault();
         event.stopPropagation();
-        const url = button.dataset.url.startsWith("#")
-          ? new URL(button.dataset.url, window.location.href).href
-          : button.dataset.url;
-        const parentDialog = button.closest("dialog");
-        const notify = message => {
-          if (parentDialog) document.getElementById("idCardsNotice").textContent = message;
-          else showToast(message);
-        };
+        const url = button.dataset.url;
+        const notify = showToast;
 
         try {
           await navigator.clipboard.writeText(url);
@@ -1347,7 +1149,7 @@
         } catch (error) {
           const temp = document.createElement("textarea");
           temp.value = url;
-          (parentDialog || document.body).appendChild(temp);
+          document.body.appendChild(temp);
           temp.select();
           let copied = false;
           try { copied = document.execCommand("copy"); } catch (error) { /* report failure */ }
