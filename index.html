@@ -1136,26 +1136,40 @@
     });
 
 
+    // Copy the destination of the module itself, never the dashboard address.
     document.querySelectorAll(".copy-btn").forEach(button => {
       button.addEventListener("click", async event => {
         event.preventDefault();
         event.stopPropagation();
-        const url = button.dataset.url;
-        const notify = showToast;
-
+        const card = button.closest(".card");
+        const launch = card && card.querySelector("a.card-link[href]");
+        const url = launch ? launch.getAttribute("href") : button.dataset.url;
+        if (!url || !/^https?:\/\//i.test(url)) {
+          showToast("Module link unavailable");
+          return;
+        }
+        const title = card?.querySelector("h3")?.textContent.trim() || "Module";
+        let copied = false;
         try {
           await navigator.clipboard.writeText(url);
-          notify("Link copied");
+          copied = true;
         } catch (error) {
           const temp = document.createElement("textarea");
           temp.value = url;
+          temp.setAttribute("readonly", "");
+          temp.style.cssText = "position:fixed;left:-9999px;top:0;font-size:16px;";
           document.body.appendChild(temp);
           temp.select();
-          let copied = false;
-          try { copied = document.execCommand("copy"); } catch (error) { /* report failure */ }
+          temp.setSelectionRange(0, url.length);
+          try { copied = document.execCommand("copy"); } catch (error) { /* manual fallback below */ }
           temp.remove();
-          button.focus();
-          notify(copied ? "Link copied" : "Unable to copy link. Please open the module and copy its address.");
+          button.focus({preventScroll:true});
+        }
+        if (copied) {
+          showToast(title + " link copied");
+        } else {
+          // Show the exact URL for manual copying if clipboard access is blocked.
+          window.prompt("Copy the " + title + " link:", url);
         }
       });
     });
